@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html ng-app="emailApp">
+<head>
+    <title>Email Validation</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="EmailController">
+
+    <h2>Email Validation Form</h2>
+
+    <form name="myForm">
+        <label>Email:</label>
+        <input type="email" name="email" ng-model="email" required>
+
+        <p style="color:red" ng-show="myForm.email.$error.required && myForm.email.$touched">
+            Email is required.
+        </p>
+
+        <p style="color:red" ng-show="myForm.email.$error.email && myForm.email.$touched">
+            Invalid email format.
+        </p>
+
+        <p style="color:green" ng-show="myForm.email.$valid">
+            Valid Email!
+        </p>
+    </form>
+
+    <script>
+        var app = angular.module('emailApp', []);
+
+        app.controller('EmailController', function($scope) {
+            $scope.email = "";
+        });
+    </script>
+
+</body>
+</html>

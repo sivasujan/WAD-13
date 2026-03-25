@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html ng-app="greetingApp">
+<head>
+    <title>AngularJS Assignment 1(a)</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body>
+
+    <h2>Greeting Message</h2>
+
+    <div ng-controller="GreetingController">
+        <h3>{{ greeting }}</h3>
+    </div>
+
+    <script>
+        var app = angular.module('greetingApp', []);
+
+        app.controller('GreetingController', function($scope) {
+            $scope.greeting = 'AngularJS Application Loaded Successfully!';
+        });
+    </script>
+
+</body>
+</html>
